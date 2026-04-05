@@ -1,0 +1,568 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<title>موقع الإهداءات</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;700;900&family=Cairo:wght@300;600;900&display=swap" rel="stylesheet">
+
+<style>
+  *{box-sizing:border-box;}
+  body {
+    margin:0;
+    background:#05030a;
+    font-family:"Tajawal", sans-serif;
+    color:#fff;
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    padding:20px;
+    overflow:hidden;
+    position:relative;
+  }
+
+  /* الغيوم البنفسجية */
+  .cloud {
+    position:absolute;
+    width:420px;
+    height:260px;
+    background:radial-gradient(circle at 30% 30%,rgba(255,255,255,0.35),rgba(150,80,255,0.4),rgba(40,0,80,0.0));
+    filter:blur(18px);
+    opacity:0.7;
+    border-radius:50%;
+    animation:cloudFloat 40s linear infinite;
+    pointer-events:none;
+  }
+  .cloud.c1 { top:5%; left:-10%; }
+  .cloud.c2 { bottom:0%; right:-15%; animation-duration:55s; }
+  .cloud.c3 { top:40%; right:10%; animation-duration:65s; }
+
+  @keyframes cloudFloat {
+    0% { transform:translate3d(0,0,0) scale(1); }
+    50% { transform:translate3d(40px,40px,0) scale(1.1); }
+    100% { transform:translate3d(0,0,0) scale(1); }
+  }
+
+  .cloud-hide {
+    transition:transform 0.7s ease, opacity 0.7s ease;
+    transform:translateY(80px);
+    opacity:0;
+  }
+  .cloud-show {
+    transition:transform 0.7s ease, opacity 0.7s ease;
+    transform:translateY(0);
+    opacity:0.7;
+  }
+
+  .page {
+    display:none;
+    width:100%;
+    max-width:900px;
+    animation:fade 0.4s ease;
+    position:relative;
+    z-index:2;
+  }
+  @keyframes fade { from{opacity:0; transform:translateY(10px);} to{opacity:1; transform:translateY(0);} }
+
+  .home-card {
+    background:rgba(255,255,255,0.05);
+    padding:40px;
+    border-radius:30px;
+    text-align:center;
+    border:1px solid rgba(255,255,255,0.08);
+    backdrop-filter:blur(18px);
+    box-shadow:0 20px 60px rgba(0,0,0,0.5);
+  }
+  .home-title {
+    font-family:"Cairo";
+    font-size:36px;
+    font-weight:900;
+    margin-bottom:10px;
+  }
+  .home-sub {
+    opacity:0.8;
+    margin-bottom:20px;
+    font-size:17px;
+  }
+  .btn-main, .btn-follow {
+    padding:14px 26px;
+    border-radius:999px;
+    border:none;
+    cursor:pointer;
+    background:linear-gradient(135deg,#ff4b9a,#9b6bff);
+    color:#fff;
+    font-size:16px;
+    font-weight:700;
+    font-family:"Cairo";
+    box-shadow:0 12px 40px rgba(255,75,154,0.4);
+    transition:0.25s;
+    margin:6px;
+  }
+  .btn-main:hover, .btn-follow:hover { transform:scale(1.05); }
+
+  .song-list {
+    display:flex;
+    flex-wrap:wrap;
+    gap:20px;
+    justify-content:center;
+  }
+  .card-option, .song-card {
+    width:170px;
+    background:rgba(255,255,255,0.05);
+    border-radius:20px;
+    padding:12px;
+    cursor:pointer;
+    transition:0.25s;
+    border:1px solid rgba(255,255,255,0.08);
+    text-align:center;
+  }
+  .card-option:hover, .song-card:hover { transform:scale(1.05); }
+  .card-option img, .song-card img {
+    width:100%;
+    border-radius:16px;
+    margin-bottom:10px;
+  }
+  .song-title { font-weight:700; font-size:16px; }
+  .song-artist { opacity:0.7; font-size:13px; }
+
+  .gift-card {
+    width:100%;
+    max-width:420px;
+    background:rgba(255,255,255,0.05);
+    border-radius:28px;
+    padding:26px;
+    backdrop-filter:blur(18px);
+    border:1px solid rgba(255,255,255,0.08);
+    box-shadow:0 20px 60px rgba(0,0,0,0.5);
+    text-align:center;
+    margin:auto;
+  }
+  .gift-cover, .gift-video {
+    width:100%;
+    border-radius:22px;
+    margin-bottom:18px;
+    box-shadow:0 12px 40px rgba(0,0,0,0.4);
+  }
+  .gift-title {
+    font-family:"Cairo";
+    font-size:26px;
+    font-weight:900;
+    margin-bottom:6px;
+  }
+  .gift-artist {
+    font-size:15px;
+    opacity:0.7;
+    margin-bottom:20px;
+  }
+  .message {
+    background:rgba(255,255,255,0.07);
+    padding:16px;
+    border-radius:18px;
+    font-size:17px;
+    line-height:1.7;
+    margin-bottom:26px;
+    border:1px solid rgba(255,255,255,0.08);
+  }
+  .btn-copy {
+    width:100%;
+    padding:14px;
+    border-radius:999px;
+    border:none;
+    cursor:pointer;
+    background:linear-gradient(135deg,#ff4b9a,#9b6bff);
+    color:#fff;
+    font-size:16px;
+    font-weight:700;
+    font-family:"Cairo";
+    box-shadow:0 12px 40px rgba(255,75,154,0.4);
+    transition:0.25s;
+  }
+  .btn-copy:hover { transform:scale(1.03); }
+  .gift-link {
+    margin-top:18px;
+    font-size:13px;
+    opacity:0.7;
+    word-break:break-all;
+  }
+
+  .back-btn {
+    margin-top:20px;
+    font-size:14px;
+    opacity:0.7;
+    cursor:pointer;
+    text-align:center;
+  }
+
+  textarea {
+    width:100%;
+    height:120px;
+    border-radius:18px;
+    padding:14px;
+    border:none;
+    outline:none;
+    font-size:16px;
+    resize:none;
+  }
+
+  .contact-box {
+    margin-top:20px;
+    background:linear-gradient(135deg,rgba(140,80,255,0.9),rgba(90,40,200,0.9));
+    border-radius:18px;
+    padding:12px 16px;
+    font-size:15px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+  }
+  .contact-box a {
+    color:#fff;
+    text-decoration:none;
+    font-weight:700;
+  }
+
+  .links-list {
+    display:flex;
+    flex-direction:column;
+    gap:12px;
+    margin-top:20px;
+  }
+  .link-item {
+    background:rgba(255,255,255,0.06);
+    border-radius:16px;
+    padding:12px 16px;
+    text-align:right;
+  }
+  .link-item a {
+    color:#fff;
+    text-decoration:none;
+    font-weight:600;
+  }
+  .link-label {
+    font-size:12px;
+    opacity:0.7;
+    margin-bottom:4px;
+  }
+</style>
+</head>
+
+<body>
+
+<!-- الغيوم -->
+<div class="cloud c1 cloud-show"></div>
+<div class="cloud c2 cloud-show"></div>
+<div class="cloud c3 cloud-show"></div>
+
+<!-- الصفحة الرئيسية -->
+<div class="page" id="page-home" style="display:block;">
+  <div class="home-card">
+    <div class="home-title">موقع الإهداءات</div>
+    <div class="home-sub">اختر نوع الإهداء، وارسل رابط جميل لمن تحب</div>
+    <button class="btn-main" onclick="navigate('page-select')">ابدأ الآن</button>
+    <button class="btn-follow" onclick="navigate('page-follow')">تابعني</button>
+
+    <div class="contact-box">
+      <span>تواصل معي ✨</span>
+      <a href="https://t.me/c_5xn" target="_blank">تليجرام</a>
+    </div>
+  </div>
+</div>
+
+<!-- اختيار نوع الإهداء -->
+<div class="page" id="page-select">
+  <h1 style="text-align:center; font-family:'Cairo'; font-size:32px; margin-bottom:20px;">
+    اختر نوع الإهداء
+  </h1>
+
+  <div class="song-list">
+
+    <div class="card-option" onclick="navigate('page-select-song')">
+      <img src="https://i.imgur.com/4ZQZ4.jpg">
+      <div class="song-title">🎵 أغنية</div>
+      <div class="song-artist">اختر أغنية للإهداء</div>
+    </div>
+
+    <div class="card-option" onclick="navigate('page-poem')">
+      <img src="https://i.imgur.com/8dQwYtM.jpeg">
+      <div class="song-title">📝 شعر</div>
+      <div class="song-artist">اكتب أو اختر بيت شعر</div>
+    </div>
+
+    <div class="card-option" onclick="navigate('page-gift-type')">
+      <img src="https://i.imgur.com/1z8xJxP.jpeg">
+      <div class="song-title">🎁 هدية</div>
+      <div class="song-artist">اختر هدية جميلة</div>
+    </div>
+
+    <div class="card-option" onclick="navigate('page-photo')">
+      <img src="https://i.imgur.com/1z8xJxP.jpeg">
+      <div class="song-title">🖼️ صورة</div>
+      <div class="song-artist">ارفع صورة من جهازك</div>
+    </div>
+
+    <div class="card-option" onclick="navigate('page-video')">
+      <img src="https://i.imgur.com/4ZQZ4.jpg">
+      <div class="song-title">🎬 مقطع</div>
+      <div class="song-artist">ارفع مقطع فيديو</div>
+    </div>
+
+  </div>
+
+  <div class="back-btn" onclick="navigate('page-home')">رجوع</div>
+</div>
+
+<!-- اختيار الأغنية -->
+<div class="page" id="page-select-song">
+  <h1 style="text-align:center; font-family:'Cairo'; font-size:32px; margin-bottom:20px;">اختر أغنيتك</h1>
+
+  <div class="song-list">
+    <div class="song-card" onclick="openSong('Heart On Paper','Artist Name','https://i.imgur.com/4ZQZ4.jpg')">
+      <img src="https://i.imgur.com/4ZQZ4.jpg">
+      <div class="song-title">Heart On Paper</div>
+      <div class="song-artist">Artist Name</div>
+    </div>
+  </div>
+
+  <div class="back-btn" onclick="navigate('page-select')">رجوع</div>
+</div>
+
+<!-- صفحة الشعر -->
+<div class="page" id="page-poem">
+  <div class="gift-card">
+    <div class="gift-title">إهداء شعري</div>
+    <div class="gift-artist">اكتب بيت شعر أو عبارة</div>
+
+    <textarea id="poemText"></textarea>
+
+    <button class="btn-copy" onclick="openPoem()">إنشاء الإهداء</button>
+
+    <div class="back-btn" onclick="navigate('page-select')">رجوع</div>
+  </div>
+</div>
+
+<!-- صفحة الهدية -->
+<div class="page" id="page-gift-type">
+  <div class="gift-card">
+    <div class="gift-title">إهداء هدية</div>
+    <div class="gift-artist">اختر نوع الهدية</div>
+
+    <div class="song-list">
+      <div class="song-card" onclick="openGiftType('🌹 وردة','https://i.imgur.com/8dQwYtM.jpeg')">
+        <img src="https://i.imgur.com/8dQwYtM.jpeg">
+        <div class="song-title">🌹 وردة</div>
+      </div>
+
+      <div class="song-card" onclick="openGiftType('🎁 صندوق هدية','https://i.imgur.com/1z8xJxP.jpeg')">
+        <img src="https://i.imgur.com/1z8xJxP.jpeg">
+        <div class="song-title">🎁 صندوق</div>
+      </div>
+
+      <div class="song-card" onclick="openGiftType('💌 رسالة حب','https://i.imgur.com/4ZQZ4.jpg')">
+        <img src="https://i.imgur.com/4ZQZ4.jpg">
+        <div class="song-title">💌 رسالة</div>
+      </div>
+    </div>
+
+    <div class="back-btn" onclick="navigate('page-select')">رجوع</div>
+  </div>
+</div>
+
+<!-- صفحة إهداء صورة -->
+<div class="page" id="page-photo">
+  <div class="gift-card">
+    <div class="gift-title">إهداء صورة</div>
+    <div class="gift-artist">ارفع صورة من جهازك</div>
+
+    <input type="file" id="photoInput" accept="image/*" style="margin-bottom:16px;">
+
+    <button class="btn-copy" onclick="openPhoto()">إنشاء الإهداء</button>
+
+    <div class="back-btn" onclick="navigate('page-select')">رجوع</div>
+  </div>
+</div>
+
+<!-- صفحة إهداء مقطع -->
+<div class="page" id="page-video">
+  <div class="gift-card">
+    <div class="gift-title">إهداء مقطع</div>
+    <div class="gift-artist">ارفع مقطع فيديو من جهازك</div>
+
+    <input type="file" id="videoInput" accept="video/*" style="margin-bottom:16px;">
+
+    <button class="btn-copy" onclick="openVideo()">إنشاء الإهداء</button>
+
+    <div class="back-btn" onclick="navigate('page-select')">رجوع</div>
+  </div>
+</div>
+
+<!-- صفحة تابعني -->
+<div class="page" id="page-follow">
+  <div class="gift-card">
+    <div class="gift-title">تابعني</div>
+    <div class="gift-artist">حساباتي على السوشيال ميديا</div>
+
+    <div class="links-list">
+      <div class="link-item">
+        <div class="link-label">إنستغرام</div>
+        <a target="_blank" href="https://www.instagram.com/6h.lr?igsh=MWZlbWg5M3p1dDNrcA%3D%3D&utm_source=qr">
+          @6h.lr
+        </a>
+      </div>
+
+      <div class="link-item">
+        <div class="link-label">تيك توك</div>
+        <a target="_blank" href="https://www.tiktok.com/@nd3.t?_r=1&_t=ZS-95IAlCJN05c">
+          @nd3.t
+        </a>
+      </div>
+
+      <div class="link-item">
+        <div class="link-label">تليجرام</div>
+        <a target="_blank" href="https://t.me/c_5xn">
+          @c_5xn
+        </a>
+      </div>
+    </div>
+
+    <div class="back-btn" onclick="navigate('page-home')">رجوع</div>
+  </div>
+</div>
+
+<!-- صفحة الإهداء النهائية -->
+<div class="page" id="page-gift">
+  <div class="gift-card">
+
+    <img id="giftCover" class="gift-cover" style="display:none;">
+    <video id="giftVideo" class="gift-video" controls style="display:none;"></video>
+
+    <div id="giftTitle" class="gift-title"></div>
+    <div id="giftArtist" class="gift-artist"></div>
+
+    <div class="message" id="giftMessage"></div>
+
+    <button class="btn-copy" onclick="copyLink()">نسخ رابط الإهداء</button>
+
+    <div class="gift-link" id="giftLink"></div>
+
+    <div class="back-btn" onclick="navigate('page-select')">رجوع</div>
+  </div>
+</div>
+
+<script>
+function toggleClouds(hide){
+  document.querySelectorAll('.cloud').forEach(c=>{
+    c.classList.remove('cloud-hide','cloud-show');
+    c.classList.add(hide ? 'cloud-hide' : 'cloud-show');
+  });
+}
+
+function navigate(page){
+  toggleClouds(true);
+  setTimeout(()=>{
+    document.querySelectorAll(".page").forEach(p => p.style.display="none");
+    document.getElementById(page).style.display="block";
+    toggleClouds(false);
+  },300);
+}
+
+/* الأغنية */
+function openSong(title, artist, cover){
+  document.getElementById("giftCover").style.display="block";
+  document.getElementById("giftVideo").style.display="none";
+
+  const link = `https://yourdomain.com/gift?type=song&id=${title.replace(/ /g,'_')}`;
+
+  document.getElementById("giftTitle").innerText = title;
+  document.getElementById("giftArtist").innerText = artist;
+  document.getElementById("giftCover").src = cover;
+  document.getElementById("giftMessage").innerText = "هذا الإهداء من شخص يحبك ❤️";
+  document.getElementById("giftLink").innerText = link;
+
+  navigate("page-gift");
+}
+
+/* الشعر */
+function openPoem(){
+  const text = document.getElementById("poemText").value || "إهداء شعري جميل لك ❤️";
+  document.getElementById("giftCover").style.display="none";
+  document.getElementById("giftVideo").style.display="none";
+
+  const link = `https://yourdomain.com/gift?type=poem&text=${encodeURIComponent(text)}`;
+
+  document.getElementById("giftTitle").innerText = "إهداء شعري";
+  document.getElementById("giftArtist").innerText = "";
+  document.getElementById("giftMessage").innerText = text;
+  document.getElementById("giftLink").innerText = link;
+
+  navigate("page-gift");
+}
+
+/* الهدية */
+function openGiftType(type, cover){
+  document.getElementById("giftCover").style.display="block";
+  document.getElementById("giftVideo").style.display="none";
+
+  const link = `https://yourdomain.com/gift?type=gift&item=${encodeURIComponent(type)}`;
+
+  document.getElementById("giftTitle").innerText = type;
+  document.getElementById("giftArtist").innerText = "";
+  document.getElementById("giftCover").src = cover;
+  document.getElementById("giftMessage").innerText = "إهداء بسيط يحمل معنى كبير ❤️";
+  document.getElementById("giftLink").innerText = link;
+
+  navigate("page-gift");
+}
+
+/* صورة */
+function openPhoto(){
+  const input = document.getElementById("photoInput");
+  if(!input.files || !input.files[0]){ alert("اختر صورة أولاً"); return; }
+
+  const file = input.files[0];
+  const url = URL.createObjectURL(file);
+
+  document.getElementById("giftCover").style.display="block";
+  document.getElementById("giftVideo").style.display="none";
+  document.getElementById("giftCover").src = url;
+
+  const link = `https://yourdomain.com/gift?type=photo`;
+
+  document.getElementById("giftTitle").innerText = "إهداء صورة";
+  document.getElementById("giftArtist").innerText = "";
+  document.getElementById("giftMessage").innerText = "صورة خاصة مهداة لك ❤️";
+  document.getElementById("giftLink").innerText = link;
+
+  navigate("page-gift");
+}
+
+/* فيديو */
+function openVideo(){
+  const input = document.getElementById("videoInput");
+  if(!input.files || !input.files[0]){ alert("اختر مقطع أولاً"); return; }
+
+  const file = input.files[0];
+  const url = URL.createObjectURL(file);
+
+  document.getElementById("giftCover").style.display="none";
+  document.getElementById("giftVideo").style.display="block";
+  document.getElementById("giftVideo").src = url;
+
+  const link = `https://yourdomain.com/gift?type=video`;
+
+  document.getElementById("giftTitle").innerText = "إهداء مقطع";
+  document.getElementById("giftArtist").innerText = "";
+  document.getElementById("giftMessage").innerText = "مقطع خاص مهداة لك 🎬❤️";
+  document.getElementById("giftLink").innerText = link;
+
+  navigate("page-gift");
+}
+
+function copyLink(){
+  const link = document.getElementById("giftLink").innerText;
+  navigator.clipboard.writeText(link);
+  alert("تم نسخ الرابط");
+}
+</script>
+
+</body>
+</html>
